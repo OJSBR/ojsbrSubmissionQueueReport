@@ -113,5 +113,7 @@
   "ui.noReviews": "Tiada pengulas dalam pusingan ini",
   "ui.recommendation": "Cadangan",
   "ui.tableLabel": "Penyerahan dalam laporan",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Tidak lengkap (pengarang belum menyelesaikan penyerahan)",
+  "ui.viewsIncomplete": "Tidak seperti papan pemuka, penyerahan tidak lengkap (belum diselesaikan oleh pengarang) dikecualikan daripada senarai lain dan hanya dikira dalam senarai sendiri."
 }

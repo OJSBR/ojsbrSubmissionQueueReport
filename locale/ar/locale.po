@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "مرحلة التقديم"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "غير مكتمل (لم ينهِ المؤلف التقديم)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "بانتظار الاستجابة"
 
@@ -329,6 +333,10 @@ msgstr "الأرقام نفسها الظاهرة في القائمة الجان�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "مع المرشحات المطبَّقة: من دونها، هذه هي أرقام القائمة الجانبية للوحة التحكم."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "خلافًا للوحة التحكم، تُستبعد طلبات التقديم غير المكتملة (التي لم ينهها المؤلف بعد) من القوائم الأخرى ولا تُحسب إلا في قائمتها."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

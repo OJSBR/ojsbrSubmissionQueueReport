@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Göndərmə mərhələsi"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Bitməmiş (müəllif göndərişi tamamlamayıb)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Cavab gözlənilir"
 
@@ -329,6 +333,10 @@ msgstr "İdarə panelinin yan menyusundakı rəqəmlərlə eynidir. Bir məqalə
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Tətbiq olunan filtrlərlə: filtrsiz bunlar idarə panelinin yan menyusundakı rəqəmlərdir."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "İdarə panelindən fərqli olaraq, bitməmiş göndərişlər (müəllif hələ tamamlamayıb) digər siyahılardan kənarda qalır və yalnız öz siyahısında sayılır."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

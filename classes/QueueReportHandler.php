@@ -220,7 +220,10 @@ class QueueReportHandler extends Handler
             $views[] = [
                 'id' => $id,
                 'name' => $view->getData()['name'],
-                'dashboardUrl' => $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'dashboard', 'editorial', null, ['currentViewId' => $id]),
+                // The dashboard gives the incomplete submissions to authors only.
+                'dashboardUrl' => $id === QueueReport::SITUATION_INCOMPLETE
+                    ? null
+                    : $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'dashboard', 'editorial', null, ['currentViewId' => $id]),
             ];
         }
 
@@ -313,13 +316,14 @@ class QueueReportHandler extends Handler
 
     /**
      * The name of a main situation: the name of its dashboard view, or the report's own
-     * name for the two situations that are not views.
+     * name for the situations that are not views and for the incomplete submissions.
      */
     public static function getSituationName(string $id): string
     {
         return match ($id) {
             QueueReport::SITUATION_REVIEW_OTHER => __('plugins.generic.ojsbrSubmissionQueueReport.situation.reviewOther'),
             QueueReport::SITUATION_SUBMISSION => __('plugins.generic.ojsbrSubmissionQueueReport.situation.submission'),
+            QueueReport::SITUATION_INCOMPLETE => __('plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete'),
             DashboardView::TYPE_DECLINED => __('submission.dashboard.view.declined'),
             DashboardView::TYPE_PUBLISHED => __('submission.dashboard.view.published'),
             DashboardView::TYPE_SCHEDULED => __('submission.dashboard.view.scheduled'),
@@ -421,7 +425,7 @@ class QueueReportHandler extends Handler
         $keys = [
             'generatedAt', 'export', 'exportTitle', 'exportMode', 'exportFormat', 'download', 'cancel',
             'filtersApply', 'filtersClear', 'filtersShow', 'filtersHide', 'activeFilters',
-            'viewsHeading', 'viewsOverlap', 'viewsFiltered', 'openInDashboard',
+            'viewsHeading', 'viewsOverlap', 'viewsFiltered', 'viewsIncomplete', 'openInDashboard',
             'mainHeading', 'mainDescription', 'mainTotal', 'mainClear', 'mainFilteredBy',
             'search', 'columns', 'columnsReset', 'showCancelled', 'loading', 'loadError', 'retry',
             'empty', 'total', 'pageOf', 'openWorkflow', 'contact', 'none', 'daysAgo', 'days',

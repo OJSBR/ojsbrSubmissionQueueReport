@@ -113,5 +113,7 @@
   "ui.noReviews": "Nema recenzenata u ovom krugu",
   "ui.recommendation": "Preporuka",
   "ui.tableLabel": "Prijave u izveštaju",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Nepotpuno (autor nije završio prijavu)",
+  "ui.viewsIncomplete": "Za razliku od kontrolne table, nepotpune prijave (koje autor još nije završio) izostavljene su iz ostalih lista i broje se samo u svojoj."
 }

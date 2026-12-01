@@ -113,5 +113,7 @@
   "ui.noReviews": "Brak recenzentów w tej rundzie",
   "ui.recommendation": "Rekomendacja",
   "ui.tableLabel": "Zgłoszenia w raporcie",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Niekompletne (autor nie zakończył zgłaszania)",
+  "ui.viewsIncomplete": "Inaczej niż w panelu, niekompletne zgłoszenia (jeszcze niezakończone przez autora) są wyłączone z pozostałych list i liczone tylko na własnej."
 }

@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "წარდგენის ეტაპი"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "დაუსრულებელი (ავტორს არ დაუსრულებია წარდგენა)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "ელოდება პასუხს"
 
@@ -329,6 +333,10 @@ msgstr "იგივე რიცხვები, რაც კონსოლ�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "გამოყენებული ფილტრებით: მათ გარეშე ეს არის კონსოლის გვერდითი მენიუს რიცხვები."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "სამართავი პანელისგან განსხვავებით, დაუსრულებელი წარდგენები (რომლებიც ავტორს ჯერ არ დაუსრულებია) სხვა სიებში არ შედის და მხოლოდ საკუთარ სიაში ითვლება."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

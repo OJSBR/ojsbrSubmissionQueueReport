@@ -18,6 +18,12 @@
  *  Besides the views, which overlap, each submission gets one "main situation", the
  *  first one that applies in self::MAIN_SITUATIONS, so that a summary adds up to the
  *  number of submissions listed.
+ *
+ *  Incomplete submissions in progress (the author has not finished the submission
+ *  wizard) are left out of every view and have a view of their own, which the dashboard
+ *  only gives to authors. Core counts them in "Active", "Submission stage", "Assigned to
+ *  me" and, when they have a date of submission (as migrated or imported ones do), in
+ *  "Needs editor", where an editor takes them for submissions waiting for one.
  */
 
 namespace APP\plugins\generic\ojsbrSubmissionQueueReport\classes;
@@ -64,6 +70,9 @@ class QueueReport
     /** Main situation of a submission in the submission stage. */
     public const SITUATION_SUBMISSION = 'submission';
 
+    /** View and main situation of the submissions the author has not finished. */
+    public const SITUATION_INCOMPLETE = DashboardView::TYPE_INCOMPLETE_SUBMISSIONS;
+
     /**
      * The main situations, in order of precedence: a submission takes the first one
      * that applies. Each one but the last two is a view of the dashboard.
@@ -72,6 +81,7 @@ class QueueReport
         DashboardView::TYPE_DECLINED,
         DashboardView::TYPE_PUBLISHED,
         DashboardView::TYPE_SCHEDULED,
+        self::SITUATION_INCOMPLETE,
         DashboardView::TYPE_NEEDS_EDITOR,
         DashboardView::TYPE_PRODUCTION,
         DashboardView::TYPE_COPYEDITING,
@@ -168,7 +178,12 @@ class QueueReport
             }
         }
         // Keep core's views even if a plugin took them out of the dashboard's list.
-        $this->views = $ordered + $views;
+        $views = $ordered + $views;
+        // The incomplete submissions last, apart from the lists of the work in progress.
+        if (!isset($views[self::SITUATION_INCOMPLETE])) {
+            $views[self::SITUATION_INCOMPLETE] = $this->getIncompleteView();
+        }
+        $this->views = $views;
 
         return $this->views;
     }
@@ -205,6 +220,52 @@ class QueueReport
             'reviews',
             ['revisionsRequested' => true, 'assignedWithRoles' => $assignedWithRoles]
         );
+    }
+
+    /**
+     * "Incomplete submissions" for editors: the submissions whose author has not
+     * finished the submission wizard.
+     */
+    public function getIncompleteView(): DashboardView
+    {
+        $collector = Repo::submission()->getCollector()
+            ->filterByContextIds([$this->context->getId()])
+            ->filterByIncomplete(true)
+            ->filterByStatus([Submission::STATUS_QUEUED]);
+        if (!$this->canAccessAll()) {
+            $collector->assignedTo([$this->user->getId()], self::EDITORIAL_ROLES);
+        }
+
+        return new DashboardView(
+            self::SITUATION_INCOMPLETE,
+            __('submission.dashboard.view.incompleteSubmissions'),
+            self::EDITORIAL_ROLES,
+            $collector,
+            null,
+            ['isIncomplete' => true]
+        );
+    }
+
+    /**
+     * Whether a view (or a criterion) is about the incomplete submissions; every other
+     * one leaves them out.
+     */
+    public static function isIncompleteCollector(Collector $collector): bool
+    {
+        return $collector->isIncomplete;
+    }
+
+    /**
+     * Leave the incomplete submissions out of the query of a view that is not about them.
+     */
+    public function withoutIncomplete(Builder $q, Collector $collector): Builder
+    {
+        if (!self::isIncompleteCollector($collector)) {
+            // Only the ones in progress: a declined submission stays declined.
+            $q->where(fn (Builder $where) => $where->where('s.submission_progress', '=', '')
+                ->orWhere('s.status', '<>', Submission::STATUS_QUEUED));
+        }
+        return $q;
     }
 
     /**
@@ -376,7 +437,7 @@ class QueueReport
             $alias = 'v' . $i;
             $aliases[$alias] = $id;
             $q->selectSub(
-                $this->applyFilters($views[$id]->getCollector(), $filters)
+                $this->withoutIncomplete($this->applyFilters($views[$id]->getCollector(), $filters), $views[$id]->getCollector())
                     ->select([])
                     ->selectRaw('COUNT(s.submission_id)')
                     ->reorder(),
@@ -432,12 +493,12 @@ class QueueReport
      */
     public function getIdsQuery(Collector $collector): Builder
     {
-        return (clone $collector)->getQueryBuilder()->select('s.submission_id')->reorder();
+        return $this->withoutIncomplete((clone $collector)->getQueryBuilder(), $collector)->select('s.submission_id')->reorder();
     }
 
     /**
      * The ids of the submissions in progress that meet each review criterion of the
-     * main situation, worked out once per request.
+     * main situation, worked out once per request (never an incomplete submission).
      *
      * Each criterion is the collector of its dashboard view for the whole journal (not
      * only the user's submissions: the situation belongs to the submission, not to who
@@ -494,6 +555,7 @@ class QueueReport
         $sql .= ' WHEN s.status = ' . (int) Submission::STATUS_DECLINED . " THEN '" . DashboardView::TYPE_DECLINED . "'";
         $sql .= ' WHEN s.status = ' . (int) Submission::STATUS_PUBLISHED . " THEN '" . DashboardView::TYPE_PUBLISHED . "'";
         $sql .= ' WHEN s.status = ' . (int) Submission::STATUS_SCHEDULED . " THEN '" . DashboardView::TYPE_SCHEDULED . "'";
+        $sql .= ' WHEN s.status = ' . (int) Submission::STATUS_QUEUED . " AND s.submission_progress <> '' THEN '" . self::SITUATION_INCOMPLETE . "'";
         $in(DashboardView::TYPE_NEEDS_EDITOR);
         $sql .= ' WHEN s.stage_id = ' . (int) WORKFLOW_STAGE_ID_PRODUCTION . " THEN '" . DashboardView::TYPE_PRODUCTION . "'";
         $sql .= ' WHEN s.stage_id = ' . (int) WORKFLOW_STAGE_ID_EDITING . " THEN '" . DashboardView::TYPE_COPYEDITING . "'";

@@ -113,5 +113,7 @@
   "ui.noReviews": "V tem krogu ni recenzentov",
   "ui.recommendation": "Priporočilo",
   "ui.tableLabel": "Prispevki v poročilu",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Nedokončano (avtor ni dokončal oddaje)",
+  "ui.viewsIncomplete": "Za razliko od nadzorne plošče so nedokončane oddaje (ki jih avtor še ni dokončal) izločene iz drugih seznamov in se štejejo le v svojem."
 }

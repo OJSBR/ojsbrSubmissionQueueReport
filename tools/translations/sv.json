@@ -113,5 +113,7 @@
   "ui.noReviews": "Inga granskare i denna omgång",
   "ui.recommendation": "Rekommendation",
   "ui.tableLabel": "Rapportens bidrag",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Ofullständig (författaren har inte slutfört inskickningen)",
+  "ui.viewsIncomplete": "Till skillnad från kontrollpanelen hålls ofullständiga bidrag (som författaren ännu inte har slutfört) utanför de andra listorna och räknas bara i sin egen."
 }

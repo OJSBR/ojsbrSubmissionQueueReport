@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Beküldési szakasz"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Befejezetlen (a szerző nem fejezte be a beküldést)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Válaszra vár"
 
@@ -329,6 +333,10 @@ msgstr "Ugyanazok a számok, mint a vezérlőpult oldalsó menüjében. Egy bek�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Az alkalmazott szűrőkkel: szűrők nélkül ezek a vezérlőpult oldalsó menüjének számai."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Az irányítópulttal ellentétben a befejezetlen kéziratbeküldések (amelyeket a szerző még nem fejezett be) kimaradnak a többi listából, és csak a sajátjukban számítanak."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

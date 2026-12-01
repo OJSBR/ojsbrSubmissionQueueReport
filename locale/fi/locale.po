@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Lähetysvaihe"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Keskeneräinen (kirjoittaja ei ole saattanut lähetystä loppuun)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Odottaa vastausta"
 
@@ -329,6 +333,10 @@ msgstr "Samat luvut kuin hallintapaneelin sivuvalikossa. Käsikirjoitus voi olla
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Käytössä olevilla suodattimilla: ilman niitä nämä ovat hallintapaneelin sivuvalikon luvut."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Toisin kuin kojelaudalla, keskeneräiset käsikirjoitukset (joita kirjoittaja ei ole vielä lähettänyt loppuun) jäävät pois muista luetteloista ja lasketaan vain omaansa."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

@@ -113,5 +113,7 @@
   "ui.noReviews": "Ingen fagfeller i denne runden",
   "ui.recommendation": "Anbefaling",
   "ui.tableLabel": "Innleveringer i rapporten",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Ufullstendig (forfatteren har ikke fullført innsendingen)",
+  "ui.viewsIncomplete": "I motsetning til kontrollpanelet holdes ufullstendige innsendinger (som forfatteren ennå ikke har fullført) utenfor de andre listene og telles bare i sin egen."
 }

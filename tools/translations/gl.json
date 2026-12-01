@@ -113,5 +113,7 @@
   "ui.noReviews": "Ningún revisor/a nesta rolda",
   "ui.recommendation": "Recomendación",
   "ui.tableLabel": "Envíos do informe",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Incompleto (o/a autor/a non rematou o envío)",
+  "ui.viewsIncomplete": "A diferenza do panel, os envíos incompletos (que o/a autor/a aínda non rematou) quedan fóra das demais listas e só contan na súa."
 }

@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Inzendingsfase"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Onvolledig (de auteur heeft de inzending niet afgerond)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "In afwachting van antwoord"
 
@@ -329,6 +333,10 @@ msgstr "Dezelfde aantallen als in het zijmenu van het dashboard. Een inzending k
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Met de actieve filters: zonder filters zijn dit de aantallen in het zijmenu van het dashboard."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Anders dan in het dashboard vallen onvolledige inzendingen (nog niet afgerond door de auteur) buiten alle andere lijsten en tellen ze alleen in hun eigen lijst."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

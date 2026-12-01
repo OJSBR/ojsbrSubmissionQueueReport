@@ -285,6 +285,21 @@
 .ojsbrSqr__barPart.ojsbrSqr--needs-reviews, .ojsbrSqr__dot.ojsbrSqr--needs-reviews { color: #d4a000; }
 .ojsbrSqr__barPart.ojsbrSqr--review-other, .ojsbrSqr__dot.ojsbrSqr--review-other { color: #8fa9bf; }
 .ojsbrSqr__barPart.ojsbrSqr--submission, .ojsbrSqr__dot.ojsbrSqr--submission { color: #9e9e9e; }
+/* Incomplete: the author has not finished; a hollow dot, apart from the work in progress. */
+.ojsbrSqr__barPart.ojsbrSqr--incomplete-submissions { color: #cfcfcf; }
+.ojsbrSqr__dot.ojsbrSqr--incomplete-submissions { background: transparent; box-shadow: inset 0 0 0 2px #8a8a8a; }
+.ojsbrSqr__flag {
+	display: inline-block;
+	margin-inline-start: 0.5rem;
+	padding: 0 0.4rem;
+	border: 1px dashed #8a8a8a;
+	border-radius: 3px;
+	color: #5a5a5a;
+	font-size: 0.75rem;
+	line-height: 1.4rem;
+	white-space: nowrap;
+	vertical-align: middle;
+}
 
 /* Filters */
 .ojsbrSqr__filtersBar {

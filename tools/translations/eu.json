@@ -113,5 +113,7 @@
   "ui.noReviews": "Ez dago ebaluatzailerik itzuli honetan",
   "ui.recommendation": "Gomendioa",
   "ui.tableLabel": "Txostenaren bidalketak",
-  "ui.percent": "%{$percent}"
+  "ui.percent": "%{$percent}",
+  "situation.incomplete": "Osatu gabe (egileak ez du bidalketa amaitu)",
+  "ui.viewsIncomplete": "Arbelean ez bezala, bidalketa osatugabeak (egileak oraindik amaitu ez dituenak) gainerako zerrendetatik kanpo geratzen dira eta beren zerrendan bakarrik zenbatzen dira."
 }

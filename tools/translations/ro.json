@@ -113,5 +113,7 @@
   "ui.noReviews": "Niciun revizor în această rundă",
   "ui.recommendation": "Recomandare",
   "ui.tableLabel": "Manuscrisele din raport",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Incompletă (autorul nu a finalizat trimiterea)",
+  "ui.viewsIncomplete": "Spre deosebire de panou, trimiterile incomplete (încă nefinalizate de autor) sunt excluse din celelalte liste și se numără doar în lista lor."
 }

@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Faza prijave"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Nepotpuno (autor nije završio prijavu)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Čeka se odgovor"
 
@@ -329,6 +333,10 @@ msgstr "Isti brojevi kao u bočnom meniju komandne table. Prijava može biti na 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Sa primenjenim filterima: bez njih, ovo su brojevi iz bočnog menija komandne table."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Za razliku od kontrolne table, nepotpune prijave (koje autor još nije završio) izostavljene su iz ostalih lista i broje se samo u svojoj."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

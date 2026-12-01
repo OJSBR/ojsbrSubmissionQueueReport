@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Étape de soumission"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incomplète (l'auteur-e n'a pas terminé la soumission)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "En attente de réponse"
 
@@ -329,6 +333,10 @@ msgstr "Les mêmes chiffres que dans le menu latéral du tableau de bord. Une so
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Avec les filtres actifs : sans eux, ce sont les chiffres du menu latéral du tableau de bord."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Contrairement au tableau de bord, les soumissions incomplètes (pas encore terminées par l'auteur-e) sont exclues des autres listes et ne comptent que dans la leur."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

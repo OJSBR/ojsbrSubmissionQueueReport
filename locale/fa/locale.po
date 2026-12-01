@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "مرحله ارسال"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "ناتمام (نویسنده ارسال را تمام نکرده است)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "در انتظار پاسخ"
 
@@ -329,6 +333,10 @@ msgstr "همان اعداد منوی کناری داشبورد. یک مقاله 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "با پالایش‌های فعال؛ بدون آن‌ها، این‌ها اعداد منوی کناری داشبورد هستند."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "برخلاف داشبورد، ارسال‌های ناتمام (که نویسنده هنوز آن‌ها را تمام نکرده) از فهرست‌های دیگر کنار گذاشته می‌شوند و فقط در فهرست خودشان شمرده می‌شوند."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

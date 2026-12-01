@@ -113,5 +113,7 @@
   "ui.noReviews": "Nessun revisore in questo round",
   "ui.recommendation": "Parere",
   "ui.tableLabel": "Proposte del report",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Incompleta (l'autore non ha completato l'invio)",
+  "ui.viewsIncomplete": "A differenza della dashboard, le proposte incomplete (non ancora completate dall'autore) sono escluse dalle altre liste e contano solo nella propria."
 }

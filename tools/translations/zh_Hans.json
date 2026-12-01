@@ -113,5 +113,7 @@
   "ui.noReviews": "本轮没有审稿人",
   "ui.recommendation": "建议",
   "ui.tableLabel": "报告中的投稿",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "未完成(作者尚未完成投稿)",
+  "ui.viewsIncomplete": "与仪表板不同,未完成的投稿(作者尚未完成)不计入其他列表,只计入其自己的列表。"
 }

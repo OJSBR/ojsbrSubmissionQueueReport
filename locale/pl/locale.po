@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Etap zgłoszenia"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Niekompletne (autor nie zakończył zgłaszania)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Oczekiwanie na odpowiedź"
 
@@ -329,6 +333,10 @@ msgstr "Te same liczby co w menu bocznym panelu roboczego. Zgłoszenie może by�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Z zastosowanymi filtrami: bez nich są to liczby z menu bocznego panelu roboczego."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Inaczej niż w panelu, niekompletne zgłoszenia (jeszcze niezakończone przez autora) są wyłączone z pozostałych list i liczone tylko na własnej."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

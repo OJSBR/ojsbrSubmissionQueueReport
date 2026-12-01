@@ -113,5 +113,7 @@
   "ui.noReviews": "Tällä kierroksella ei ole arvioijia",
   "ui.recommendation": "Suositus",
   "ui.tableLabel": "Raportin käsikirjoitukset",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Keskeneräinen (kirjoittaja ei ole saattanut lähetystä loppuun)",
+  "ui.viewsIncomplete": "Toisin kuin kojelaudalla, keskeneräiset käsikirjoitukset (joita kirjoittaja ei ole vielä lähettänyt loppuun) jäävät pois muista luetteloista ja lasketaan vain omaansa."
 }

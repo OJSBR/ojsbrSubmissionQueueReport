@@ -113,5 +113,7 @@
   "ui.noReviews": "Bu turda hakem yok",
   "ui.recommendation": "Öneri",
   "ui.tableLabel": "Rapordaki gönderiler",
-  "ui.percent": "%{$percent}"
+  "ui.percent": "%{$percent}",
+  "situation.incomplete": "Tamamlanmamış (yazar gönderimi bitirmedi)",
+  "ui.viewsIncomplete": "Panodan farklı olarak, yarım kalan gönderimler (yazarın henüz bitirmediği) diğer listelerin dışında tutulur ve yalnızca kendi listelerinde sayılır."
 }

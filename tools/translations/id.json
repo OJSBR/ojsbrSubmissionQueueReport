@@ -113,5 +113,7 @@
   "ui.noReviews": "Tidak ada reviewer dalam ronde ini",
   "ui.recommendation": "Rekomendasi",
   "ui.tableLabel": "Naskah dalam laporan",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Tidak lengkap (penulis belum menyelesaikan pengiriman)",
+  "ui.viewsIncomplete": "Berbeda dengan dasbor, pengiriman yang tidak lengkap (belum diselesaikan oleh penulis) dikeluarkan dari daftar lain dan hanya dihitung dalam daftarnya sendiri."
 }

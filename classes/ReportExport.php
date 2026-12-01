@@ -40,8 +40,11 @@ class ReportExport
         'doi' => ['sort' => null, 'visible' => false],
     ];
 
-    /** @var array<string,string> Situation id => name */
+    /** @var array<string,string> Main situation id => name */
     protected array $situationNames = [];
+
+    /** @var array<string,string> View id => name */
+    protected array $viewNames = [];
 
     public function __construct(protected QueueReport $report, protected ReportRows $rows)
     {
@@ -49,7 +52,7 @@ class ReportExport
             $this->situationNames[$id] = QueueReportHandler::getSituationName($id);
         }
         foreach ($report->getViews() as $id => $view) {
-            $this->situationNames[$id] = $view->getData()['name'];
+            $this->viewNames[$id] = $view->getData()['name'];
         }
     }
 
@@ -123,7 +126,7 @@ class ReportExport
                 $row['url'],
                 $row['title'],
                 $this->situationNames[$row['mainSituation']] ?? $row['mainSituation'],
-                implode("\n", array_map(fn ($id) => $this->situationNames[$id] ?? $id, $row['views'])),
+                implode("\n", array_map(fn ($id) => $this->viewNames[$id] ?? $id, $row['views'])),
                 $row['stage'],
                 $row['localeName'],
                 $row['section'],

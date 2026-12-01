@@ -113,5 +113,7 @@
   "ui.noReviews": "Cap revisor/a en aquesta ronda",
   "ui.recommendation": "Recomanació",
   "ui.tableLabel": "Trameses de l'informe",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Incompleta (l'autor/a no n'ha acabat l'enviament)",
+  "ui.viewsIncomplete": "A diferència del tauler, els enviaments incomplets (que l'autor/a encara no ha acabat) queden fora de les altres llistes i només compten a la seva."
 }

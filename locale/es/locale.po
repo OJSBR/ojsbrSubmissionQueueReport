@@ -43,6 +43,9 @@ msgstr "En revisión, otros casos"
 msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Etapa de envío"
 
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incompleto (el autor/a no terminó el envío)"
+
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Esperando respuesta"
 
@@ -249,6 +252,9 @@ msgstr "Los mismos números del menú lateral del panel. Un envío puede estar e
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Con los filtros activos: sin ellos, estos son los números del menú lateral del panel."
+
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "A diferencia del panel, los envíos incompletos (que el autor/a aún no terminó) quedan fuera de las demás listas y solo cuentan en la suya."
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"
 msgstr "Abrir \"{$name}\" en el panel"

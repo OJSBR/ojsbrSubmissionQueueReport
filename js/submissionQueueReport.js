@@ -424,6 +424,7 @@
 			return {
 				c: c,
 				t: t,
+				INCOMPLETE: 'incomplete-submissions',
 				format: format,
 				filtersForm: filtersForm,
 				otherFilters: otherFilters,
@@ -443,6 +444,9 @@
 				exportMode: exportMode,
 				exportFormat: exportFormat,
 				visibleColumns: visibleColumns,
+				showsMainSituation: vue.computed(function () {
+					return visibleColumns.value.some(function (column) { return column.id === 'mainSituation'; });
+				}),
 				visibleColumnIds: visibleColumnIds,
 				showCancelled: showCancelled,
 				sortDescriptor: sortDescriptor,
@@ -493,14 +497,14 @@
 
 '  <section class="ojsbrSqr__panel" aria-labelledby="ojsbr-sqr-views">' +
 '    <h2 id="ojsbr-sqr-views" class="ojsbrSqr__heading">{{ t.viewsHeading }}</h2>' +
-'    <p class="ojsbrSqr__note">{{ t.viewsOverlap }} <strong v-if="hasOtherFilters">{{ t.viewsFiltered }}</strong></p>' +
+'    <p class="ojsbrSqr__note">{{ t.viewsOverlap }} {{ t.viewsIncomplete }} <strong v-if="hasOtherFilters">{{ t.viewsFiltered }}</strong></p>' +
 '    <ul class="ojsbrSqr__tiles">' +
 '      <li v-for="view in c.views" :key="view.id" class="ojsbrSqr__tile" :class="{\'is-active\': selectedViews.indexOf(view.id) !== -1, \'is-zero\': result && !viewCounts[view.id]}" :data-view="view.id">' +
 '        <button type="button" class="ojsbrSqr__tileButton" :aria-pressed="selectedViews.indexOf(view.id) !== -1 ? \'true\' : \'false\'" @click="selectView(view.id, $event)">' +
 '          <span class="ojsbrSqr__tileCount">{{ result ? (viewCounts[view.id] || 0) : \'–\' }}</span>' +
 '          <span class="ojsbrSqr__tileName">{{ view.name }}</span>' +
 '        </button>' +
-'        <a class="ojsbrSqr__tileLink" :href="view.dashboardUrl" target="_blank" rel="noopener" :title="format(t.openInDashboard, {name: view.name})" :aria-label="format(t.openInDashboard, {name: view.name})"><span aria-hidden="true">↗</span></a>' +
+'        <a v-if="view.dashboardUrl" class="ojsbrSqr__tileLink" :href="view.dashboardUrl" target="_blank" rel="noopener" :title="format(t.openInDashboard, {name: view.name})" :aria-label="format(t.openInDashboard, {name: view.name})"><span aria-hidden="true">↗</span></a>' +
 '      </li>' +
 '    </ul>' +
 '  </section>' +
@@ -565,7 +569,7 @@
 '          <PkpTableRow v-for="row in rows" :key="row.id">' +
 '            <PkpTableCell v-for="column in visibleColumns" :key="column.id" :class="\'ojsbrSqr__cell--\' + column.id">' +
 '              <template v-if="column.id === \'id\'"><a :href="row.url" target="_blank" rel="noopener" :aria-label="format(t.openWorkflow, {id: row.id})">{{ row.id }}</a></template>' +
-'              <template v-else-if="column.id === \'title\'"><a class="ojsbrSqr__title" :href="row.url" target="_blank" rel="noopener">{{ row.title }}</a></template>' +
+'              <template v-else-if="column.id === \'title\'"><a class="ojsbrSqr__title" :href="row.url" target="_blank" rel="noopener">{{ row.title }}</a><span v-if="row.mainSituation === INCOMPLETE && !showsMainSituation" class="ojsbrSqr__flag">{{ situationNames[row.mainSituation] }}</span></template>' +
 '              <template v-else-if="column.id === \'mainSituation\'"><span class="ojsbrSqr__situation"><span class="ojsbrSqr__dot" :class="\'ojsbrSqr--\' + row.mainSituation" aria-hidden="true"></span>{{ situationNames[row.mainSituation] }}</span></template>' +
 '              <template v-else-if="column.id === \'views\'"><ul class="ojsbrSqr__plain"><li v-for="id in row.views" :key="id">{{ viewNames[id] || id }}</li></ul></template>' +
 '              <template v-else-if="column.id === \'stage\'">{{ row.stage }}</template>' +
@@ -576,7 +580,7 @@
 '              <template v-else-if="column.id === \'authors\'"><ul class="ojsbrSqr__plain"><li v-for="(author, i) in row.authors" :key="i">{{ author.name }}<span v-if="author.isPrimaryContact" class="ojsbrSqr__sub ojsbrSqr__inline"> ({{ t.contact }})</span></li></ul></template>' +
 '              <template v-else-if="column.id === \'emails\'"><ul class="ojsbrSqr__plain"><li v-for="(author, i) in row.authors" :key="i"><a v-if="author.email" :href="\'mailto:\' + author.email">{{ author.email }}</a><span v-if="author.isPrimaryContact" class="ojsbrSqr__sub ojsbrSqr__inline"> ({{ t.contact }})</span></li></ul></template>' +
 '              <template v-else-if="column.id === \'affiliations\'"><ul class="ojsbrSqr__plain"><li v-for="(author, i) in row.authors" :key="i">{{ author.affiliations }}</li></ul></template>' +
-'              <template v-else-if="column.id === \'editors\'"><ul v-if="row.editors.length" class="ojsbrSqr__plain"><li v-for="(name, i) in row.editors" :key="i">{{ name }}</li></ul><span v-else class="ojsbrSqr__sub is-warning">{{ t.none }}</span></template>' +
+'              <template v-else-if="column.id === \'editors\'"><ul v-if="row.editors.length" class="ojsbrSqr__plain"><li v-for="(name, i) in row.editors" :key="i">{{ name }}</li></ul><span v-else class="ojsbrSqr__sub" :class="{\'is-warning\': row.mainSituation !== INCOMPLETE}">{{ t.none }}</span></template>' +
 '              <template v-else-if="column.id === \'round\'">' +
 '                <template v-if="row.round"><strong class="ojsbrSqr__nowrap">{{ format(t.round, {round: row.round}) }}</strong><span class="ojsbrSqr__sub">{{ row.roundStatus }}</span>' +
 '                  <span class="ojsbrSqr__counters" :title="t.reviewsSummary">' +

@@ -103,8 +103,23 @@ describe('Submission Queue Report', function() {
 	const sameCountsAsTheDashboard = () => {
 		dashboardCounts().then((expected) => {
 			tileCounts().then((counts) => {
+				// The report keeps the incomplete submissions in a tile of their own: core
+				// counts them in "Active", "Assigned to me", "Submission stage" and, with a
+				// date of submission, in "Needs editor". Core's own "Incomplete submissions"
+				// is the user's, as an author.
+				const incomplete = counts['incomplete-submissions'];
+				expect(incomplete, 'tile of the incomplete submissions').to.be.a('number');
 				Object.keys(expected).forEach((id) => {
-					expect(counts[id], 'total of ' + id).to.eq(expected[id]);
+					if (id === 'incomplete-submissions') {
+						return;
+					}
+					if (id === 'active') {
+						expect(counts[id] + incomplete, 'total of active with the incomplete ones').to.eq(expected[id]);
+					} else if (['needs-editor', 'initial-review', 'assigned-to-me'].includes(id)) {
+						expect(counts[id], 'total of ' + id).to.be.within(Math.max(0, expected[id] - incomplete), expected[id]);
+					} else {
+						expect(counts[id], 'total of ' + id).to.eq(expected[id]);
+					}
 				});
 			});
 		});

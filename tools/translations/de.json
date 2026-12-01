@@ -113,5 +113,7 @@
   "ui.noReviews": "Keine Gutachter/innen in diesem Durchgang",
   "ui.recommendation": "Empfehlung",
   "ui.tableLabel": "Einreichungen des Berichts",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Unvollständig (Autor/in hat die Einreichung nicht abgeschlossen)",
+  "ui.viewsIncomplete": "Anders als im Dashboard sind unvollständige Einreichungen (von Autor/in noch nicht abgeschlossen) aus allen anderen Listen ausgenommen und werden nur in ihrer eigenen gezählt."
 }

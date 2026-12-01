@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Bidalketa-fasea"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Osatu gabe (egileak ez du bidalketa amaitu)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Erantzunaren zain"
 
@@ -329,6 +333,10 @@ msgstr "Aginte-paneleko alboko menuko zenbaki berberak. Bidalketa bat zerrenda b
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Erabiltzen ari diren iragazkiekin: haiek gabe, hauek dira aginte-paneleko alboko menuko zenbakiak."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Arbelean ez bezala, bidalketa osatugabeak (egileak oraindik amaitu ez dituenak) gainerako zerrendetatik kanpo geratzen dira eta beren zerrendan bakarrik zenbatzen dira."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

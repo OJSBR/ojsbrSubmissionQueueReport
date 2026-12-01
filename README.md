@@ -28,7 +28,7 @@ filtered.
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.1.1 |
+| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.0 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported:
 OMP has other review lists and OPS has no review stage.
@@ -80,6 +80,16 @@ rule core uses for *Revisions submitted* (the same list the revisionsRequestedVi
 the dashboard); lists other plugins add through the `Dashboard::views` hook are kept too. Without
 filters, every tile shows the number of the side menu; with filters, the tiles count the filtered
 submissions and the page says so.
+
+**Incomplete submissions are the one difference.** A submission whose author has not finished the
+submission wizard is still "in progress" for core, so the dashboard counts it in *Active*, *Submission
+stage* and *Assigned to me* and, when it has a date of submission (as migrated, imported or
+plugin-made ones do), in *Needs editor*, where an editor takes it for a submission waiting for one. The report leaves incomplete submissions out
+of every list and of its default table, and gives them a tile of their own, *Incomplete
+submissions* (which the dashboard only shows to authors), with the main situation *Incomplete (not
+finished by the author)*. So those four tiles can be lower than in the side menu, *Active* by
+exactly the number of incomplete submissions; every other tile is the same (a declined submission
+stays in *Declined*, incomplete or not).
 
 ### Who sees what
 
@@ -204,7 +214,7 @@ filtrado.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x | `stable-3_5_0` *(padrão)* | 5.0.1.1 |
+| OJS 3.5.x | `stable-3_5_0` *(padrão)* | 5.0.2.0 |
 
 O primeiro número da versão indica a linha do OJS (5 = OJS 3.5). OMP e OPS não são atendidos: o OMP
 tem outras listas de avaliação e o OPS não tem etapa de avaliação.
@@ -259,6 +269,16 @@ que o núcleo usa em *Revisões submetidas* (a mesma lista que o plugin revision
 painel); listas que outros plugins acrescentam pelo gancho `Dashboard::views` também entram. Sem
 filtros, cada quadro mostra o número do menu lateral; com filtros, os quadros contam as submissões
 filtradas e a página avisa.
+
+**A única diferença são as submissões incompletas.** Uma submissão cujo autor não concluiu o envio
+ainda está "em andamento" para o núcleo, então o painel a conta em *Ativas*, *Tudo no estágio de
+submissão* e *Designado para mim* e, quando ela tem data de submissão (como as migradas, importadas ou criadas por plugin), em *Precisa de editor*, onde o
+editor a toma por uma submissão esperando editor. O relatório tira as incompletas de todas as
+listas e da tabela padrão e dá a elas um quadro próprio, *Submissões incompletas* (que o painel só
+mostra ao autor), com a situação principal *Incompleta (o autor não concluiu o envio)*. Por isso
+esses quatro quadros podem ficar abaixo do menu lateral, *Ativas* exatamente no número de
+incompletas; os demais quadros são iguais (submissão recusada continua em *Recusadas*, incompleta
+ou não).
 
 ### Quem vê o quê
 

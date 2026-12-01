@@ -113,5 +113,7 @@
   "ui.noReviews": "Ebben a körben nincs szakmai lektor",
   "ui.recommendation": "Javaslat",
   "ui.tableLabel": "A jelentés beküldései",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Befejezetlen (a szerző nem fejezte be a beküldést)",
+  "ui.viewsIncomplete": "Az irányítópulttal ellentétben a befejezetlen kéziratbeküldések (amelyeket a szerző még nem fejezett be) kimaradnak a többi listából, és csak a sajátjukban számítanak."
 }

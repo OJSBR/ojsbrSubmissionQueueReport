@@ -43,6 +43,9 @@ msgstr "In review, other cases"
 msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Submission stage"
 
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incomplete (not finished by the author)"
+
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Awaiting response"
 
@@ -249,6 +252,9 @@ msgstr "The same numbers as the side menu of the dashboard. A submission can be 
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "With the filters in use: without them, these are the numbers of the side menu of the dashboard."
+
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Unlike the dashboard, incomplete submissions (not yet finished by the author) are left out of every other list and counted only in their own."
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"
 msgstr "Open \"{$name}\" in the dashboard"

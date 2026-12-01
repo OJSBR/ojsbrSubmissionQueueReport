@@ -113,5 +113,7 @@
   "ui.noReviews": "Geen recensenten in deze ronde",
   "ui.recommendation": "Aanbeveling",
   "ui.tableLabel": "Inzendingen van het rapport",
-  "ui.percent": "{$percent}%"
+  "ui.percent": "{$percent}%",
+  "situation.incomplete": "Onvolledig (de auteur heeft de inzending niet afgerond)",
+  "ui.viewsIncomplete": "Anders dan in het dashboard vallen onvolledige inzendingen (nog niet afgerond door de auteur) buiten alle andere lijsten en tellen ze alleen in hun eigen lijst."
 }

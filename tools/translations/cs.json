@@ -113,5 +113,7 @@
   "ui.noReviews": "V tomto kole nejsou žádní recenzenti",
   "ui.recommendation": "Doporučení",
   "ui.tableLabel": "Příspěvky ve zprávě",
-  "ui.percent": "{$percent} %"
+  "ui.percent": "{$percent} %",
+  "situation.incomplete": "Nedokončený (autor podání nedokončil)",
+  "ui.viewsIncomplete": "Na rozdíl od nástěnky jsou nedokončené příspěvky (autor je ještě nedokončil) vyřazeny ze všech ostatních seznamů a počítají se jen ve vlastním."
 }

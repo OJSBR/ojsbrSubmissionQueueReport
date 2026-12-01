@@ -43,6 +43,9 @@ msgstr "Em avaliação, outros casos"
 msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Etapa de submissão"
 
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incompleta (o autor não concluiu o envio)"
+
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Aguardando resposta"
 
@@ -249,6 +252,9 @@ msgstr "Os mesmos números do menu lateral do painel. Uma submissão pode estar 
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Com os filtros em uso: sem eles, estes são os números do menu lateral do painel."
+
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Diferente do painel, as submissões incompletas (o autor ainda não concluiu o envio) ficam fora das outras listas e só contam na delas."
 
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"
 msgstr "Abrir \"{$name}\" no painel"

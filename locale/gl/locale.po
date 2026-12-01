@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Fase de envío"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incompleto (o/a autor/a non rematou o envío)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Agardando resposta"
 
@@ -329,6 +333,10 @@ msgstr "Os mesmos números do menú lateral do panel de control. Un envío pode 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Cos filtros activos: sen eles, estes son os números do menú lateral do panel de control."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "A diferenza do panel, os envíos incompletos (que o/a autor/a aínda non rematou) quedan fóra das demais listas e só contan na súa."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

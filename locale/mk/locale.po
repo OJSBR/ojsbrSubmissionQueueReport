@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Фаза на поднесување"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Нецелосно (авторот не го завршил поднесувањето)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Се чека одговор"
 
@@ -329,6 +333,10 @@ msgstr "Истите броеви како во страничното мени 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Со филтрите што се користат: без нив, ова се броевите од страничното мени на контролната табла."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "За разлика од контролната табла, нецелосните поднесоци (кои авторот сè уште не ги завршил) се надвор од другите списоци и се бројат само во својот."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

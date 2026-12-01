@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Stadiul de depunere"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incompletă (autorul nu a finalizat trimiterea)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "În așteptarea răspunsului"
 
@@ -329,6 +333,10 @@ msgstr "Aceleași numere ca în meniul lateral al tabloului de bord. Un manuscri
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Cu filtrele aplicate: fără ele, acestea sunt numerele din meniul lateral al tabloului de bord."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Spre deosebire de panou, trimiterile incomplete (încă nefinalizate de autor) sunt excluse din celelalte liste și se numără doar în lista lor."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

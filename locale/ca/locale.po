@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Fase de tramesa"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Incompleta (l'autor/a no n'ha acabat l'enviament)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Esperant resposta"
 
@@ -329,6 +333,10 @@ msgstr "Els mateixos números del menú lateral del tauler. Una tramesa pot ser 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Amb els filtres actius: sense ells, aquests són els números del menú lateral del tauler."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "A diferència del tauler, els enviaments incomplets (que l'autor/a encara no ha acabat) queden fora de les altres llistes i només compten a la seva."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

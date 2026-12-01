@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Fáze předkládání"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Nedokončený (autor podání nedokončil)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Čeká se na odpověď"
 
@@ -329,6 +333,10 @@ msgstr "Stejná čísla jako v postranní nabídce ovládacího panelu. Přísp�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "S použitými filtry: bez nich jsou to čísla z postranní nabídky ovládacího panelu."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Na rozdíl od nástěnky jsou nedokončené příspěvky (autor je ještě nedokončil) vyřazeny ze všech ostatních seznamů a počítají se jen ve vlastním."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

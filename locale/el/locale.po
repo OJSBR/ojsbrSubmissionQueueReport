@@ -55,6 +55,10 @@ msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.submission"
 msgstr "Στάδιο υποβολής"
 
 #, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.situation.incomplete"
+msgstr "Ελλιπής (ο συγγραφέας δεν ολοκλήρωσε την υποβολή)"
+
+#, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.awaitingResponse"
 msgstr "Σε αναμονή απάντησης"
 
@@ -329,6 +333,10 @@ msgstr "Οι ίδιοι αριθμοί με το πλευρικό μενού τ�
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsFiltered"
 msgstr "Με τα ενεργά φίλτρα: χωρίς αυτά, αυτοί είναι οι αριθμοί του πλευρικού μενού του Πίνακα Ελέγχου."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.viewsIncomplete"
+msgstr "Σε αντίθεση με τον πίνακα ελέγχου, οι ημιτελείς υποβολές (που ο συγγραφέας δεν έχει ολοκληρώσει ακόμη) μένουν εκτός των άλλων λιστών και μετρώνται μόνο στη δική τους."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrSubmissionQueueReport.ui.openInDashboard"

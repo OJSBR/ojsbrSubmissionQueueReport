@@ -131,9 +131,57 @@ class QueueReportTest extends PKPTestCase
 
             foreach ($core as $id => $view) {
                 $this->assertArrayHasKey($id, $counts, "{$context->getPath()}/{$userId}: view {$id} missing.");
-                $this->assertSame($view->getCount(), $counts[$id], "{$context->getPath()}/{$userId}: count of {$id}.");
+                // The dashboard's number without the incomplete submissions, which the
+                // report keeps in their own view.
+                $expected = (clone $view->getCollector())->getQueryBuilder()
+                    ->where(fn ($where) => $where->where('s.submission_progress', '=', '')->orWhere('s.status', '<>', Submission::STATUS_QUEUED))
+                    ->getCountForPagination();
+                $this->assertSame($expected, $counts[$id], "{$context->getPath()}/{$userId}: count of {$id}.");
             }
             $this->assertArrayHasKey(DashboardView::TYPE_REVISIONS_REQUESTED, $counts);
+            $this->assertArrayHasKey(QueueReport::SITUATION_INCOMPLETE, $counts);
+            $this->assertSame(QueueReport::SITUATION_INCOMPLETE, array_key_last($counts), 'The incomplete submissions come last.');
+        }
+    }
+
+    public function testIncompleteSubmissionsAreOnlyInTheirOwnView(): void
+    {
+        foreach ($this->users() as [$context, $userId]) {
+            $report = $this->report($context, $userId);
+            // Independent SQL: the journal's submissions in progress the author has not
+            // finished, within the user's access.
+            $q = DB::table('submissions AS s')
+                ->where('s.context_id', $context->getId())
+                ->where('s.status', Submission::STATUS_QUEUED)
+                ->where('s.submission_progress', '<>', '');
+            if (!$report->canAccessAll()) {
+                $q->whereIn('s.submission_id', fn ($sub) => $sub->select('sa.submission_id')
+                    ->from('stage_assignments AS sa')
+                    ->join('user_groups AS ug', 'ug.user_group_id', '=', 'sa.user_group_id')
+                    ->where('sa.user_id', $userId)
+                    ->whereIn('ug.role_id', QueueReport::EDITORIAL_ROLES));
+            }
+            $incomplete = $q->pluck('s.submission_id')->map(intval(...))->sort()->values()->all();
+            $where = "{$context->getPath()}/{$userId}";
+
+            $this->assertSame(count($incomplete), $report->getViewCounts($this->noFilters($report))[QueueReport::SITUATION_INCOMPLETE], $where);
+
+            $page = $report->getPage($this->noFilters($report, [QueueReport::SITUATION_INCOMPLETE]), 0, 100000);
+            $listed = array_keys($page);
+            sort($listed);
+            $this->assertSame($incomplete, $listed, $where);
+            $this->assertSame([], array_values(array_diff(array_unique(array_values($page)), [QueueReport::SITUATION_INCOMPLETE])), "{$where}: main situation of an incomplete submission.");
+            foreach ($report->getViewsOf($listed) as $id => $views) {
+                $this->assertSame([QueueReport::SITUATION_INCOMPLETE], $views, "{$where}: lists of the incomplete submission {$id}.");
+            }
+
+            // Not in the report's default list, nor in any other view.
+            $others = array_values(array_diff(array_keys($report->getViews()), [QueueReport::SITUATION_INCOMPLETE]));
+            $this->assertSame([], array_values(array_intersect($incomplete, array_keys($report->getPage($this->noFilters($report), 0, 100000)))), "{$where}: default list.");
+            $this->assertSame([], array_values(array_intersect($incomplete, array_keys($report->getPage($this->noFilters($report, $others), 0, 100000)))), "{$where}: other views.");
+            foreach ($report->getCriteriaIds() as $criterion => $ids) {
+                $this->assertSame([], array_values(array_intersect($incomplete, $ids)), "{$where}: criterion {$criterion}.");
+            }
         }
     }
 
