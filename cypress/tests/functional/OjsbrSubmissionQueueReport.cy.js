@@ -34,6 +34,7 @@ describe('Submission Queue Report', function() {
 	const waitJQuery = () => cy.window().its('jQuery.active', {timeout: 60000}).should('eq', 0);
 
 	const request = (options) => cy.window({log: false}).then((win) => cy.request(Object.assign(
+		{timeout: 90000},
 		typeof options === 'string' ? {url: options} : options,
 		{headers: Object.assign({'User-Agent': win.navigator.userAgent}, (typeof options === 'string' ? {} : options.headers) || {})}
 	)));
@@ -108,6 +109,12 @@ describe('Submission Queue Report', function() {
 			});
 		});
 	};
+
+	// The first requests to a new server of the CI build its caches and may run its scheduled
+	// tasks, which keeps it busy for more than a minute: wait for that once, before the tests.
+	before(function() {
+		cy.request({url: pageUrl(''), timeout: 180000, failOnStatusCode: false});
+	});
 
 	it('Enables the plugin and opens the report from the Statistics menu and from Reports', function() {
 		login(adminUser, adminPassword);
