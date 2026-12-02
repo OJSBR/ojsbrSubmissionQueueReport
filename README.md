@@ -28,10 +28,11 @@ filtered.
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.1 |
+| OJS 3.5.0.5+ | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.1 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported:
-OMP has other review lists and OPS has no review stage.
+OMP has other review lists and OPS has no review stage. Verified on OJS 3.5.0.5 and 3.5.0.6; earlier
+3.5.0.x releases were not tested.
 
 ## What the editor gets
 
@@ -219,10 +220,11 @@ filtrado.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x | `stable-3_5_0` *(padrão)* | 5.0.2.1 |
+| OJS 3.5.0.5+ | `stable-3_5_0` *(padrão)* | 5.0.2.1 |
 
 O primeiro número da versão indica a linha do OJS (5 = OJS 3.5). OMP e OPS não são atendidos: o OMP
-tem outras listas de avaliação e o OPS não tem etapa de avaliação.
+tem outras listas de avaliação e o OPS não tem etapa de avaliação. Verificado no OJS 3.5.0.5 e no
+3.5.0.6; as versões 3.5.0.x anteriores não foram testadas.
 
 ### O que o editor ganha
 
