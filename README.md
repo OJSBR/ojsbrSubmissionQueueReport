@@ -182,9 +182,8 @@ marked *fuzzy* until a speaker reviews them (OJS shows them all the same). Corre
 
 ## AI use
 
-Generative AI (Claude, by Anthropic) was used to write and run tests, improve the code and bring it
-in line with PKP standards. Every change is reviewed and tested by OJSBR, which is responsible for
-the published releases.
+Generative AI was used for testing and review. Every change is reviewed and tested by OJSBR,
+which is responsible for the published releases.
 
 ## Contributing
 
@@ -347,9 +346,8 @@ falante revisar (o OJS mostra do mesmo jeito). Correções são bem-vindas.
 
 ### Uso de IA
 
-Foi usada IA generativa (Claude, da Anthropic) para escrever e rodar testes, melhorar o código e
-alinhá-lo aos padrões da PKP. Toda mudança é revisada e testada pela OJSBR, que responde pelas
-releases publicadas.
+Foi usada IA generativa para testes e revisão. Toda mudança é revisada e testada pela OJSBR, que
+responde pelas releases publicadas.
 
 ### Licença
 
