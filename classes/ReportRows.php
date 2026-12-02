@@ -29,6 +29,7 @@ use PKP\core\PKPString;
 use PKP\db\DAORegistry;
 use PKP\facades\Locale;
 use PKP\i18n\LocaleConversion;
+use PKP\security\Role;
 use PKP\submission\reviewAssignment\ReviewAssignment;
 use PKP\submission\reviewRound\ReviewRound;
 use PKP\submission\reviewRound\ReviewRoundDAO;
@@ -99,6 +100,7 @@ class ReportRows
             ->keyBy(fn ($row) => (int) $row->submission_id)
             ->all();
 
+        $visibility = $this->getVisibility(array_keys($submissions));
         $publications = $this->getPublications($submissions);
         $editors = $this->getEditors(array_keys($submissions));
         $rounds = $this->getCurrentRounds($submissions);
@@ -134,7 +136,8 @@ class ReportRows
                 $round,
                 $round ? ($reviews[$round->getId()] ?? []) : [],
                 $decisions[$id] ?? null,
-                $issues
+                $issues,
+                $visibility
             );
         }
         return $rows;
@@ -235,7 +238,8 @@ class ReportRows
         ?ReviewRound $round,
         array $reviews,
         $decision,
-        array $issues
+        array $issues,
+        array $visibility = []
     ): array {
         $locale = (string) $submission->locale;
         $stageId = (int) $submission->stage_id;
@@ -253,7 +257,9 @@ class ReportRows
             $issue = $issues[(int) $publication->getData('issueId')] ?? '';
             $doi = (string) $publication->getData('doi');
             $primaryContactId = (int) $publication->getData('primaryContactId');
-            foreach ($publication->getData('authors') ?? [] as $author) {
+            // A reviewer of a double-anonymous review does not see the authors (AnonymizeData).
+            $visibleAuthors = isset($visibility['hideAuthors'][$submissionId]) ? [] : ($publication->getData('authors') ?? []);
+            foreach ($visibleAuthors as $author) {
                 $authors[] = [
                     'name' => $author->getFullName(true, false, $locale),
                     'email' => (string) $author->getEmail(),
@@ -268,7 +274,13 @@ class ReportRows
             }
         }
 
-        $reviewRows = array_map(fn (ReviewAssignment $review) => $this->reviewRow($review), $reviews);
+        $reviewRows = [];
+        foreach ($reviews as $review) {
+            if (($review->getDeclined() || $review->getCancelled()) && !isset($visibility['seesAllReviews'][$submissionId][(int) $review->getStageId()])) {
+                continue;
+            }
+            $reviewRows[] = $this->reviewRow($review, $this->hidesReviewer($review, $submissionId, $visibility));
+        }
         $counted = array_filter($reviewRows, fn (array $review) => !$review['cancelled']);
         $open = array_filter($counted, fn (array $review) => !$review['declined'] && !$review['dateCompleted'] && $review['dateDue']);
         $nextDue = $open ? min(array_column($open, 'dateDue')) : '';
@@ -317,7 +329,7 @@ class ReportRows
     /**
      * What the report shows of a review assignment.
      */
-    protected function reviewRow(ReviewAssignment $review): array
+    protected function reviewRow(ReviewAssignment $review, bool $hideReviewer = false): array
     {
         $status = (int) $review->getStatus();
         $recommendation = $review->getRecommendation();
@@ -330,7 +342,7 @@ class ReportRows
 
         return [
             'id' => (int) $review->getId(),
-            'reviewer' => (string) $review->getReviewerFullName(),
+            'reviewer' => $hideReviewer ? __('user.role.reviewer') : (string) $review->getReviewerFullName(),
             'status' => self::REVIEW_STATUS_KEYS[$status] ?? 'awaitingResponse',
             'statusLabel' => __('plugins.generic.ojsbrSubmissionQueueReport.reviewStatus.' . (self::REVIEW_STATUS_KEYS[$status] ?? 'awaitingResponse')),
             'recommendation' => $recommendation === null || $recommendation === '' ? '' : (string) $review->getLocalizedRecommendation(),
@@ -349,6 +361,117 @@ class ReportRows
             'deadlineIsResponse' => !$review->getDateConfirmed(),
             'dateCompleted' => $this->date((string) $review->getDateCompleted()),
         ];
+    }
+
+    /**
+     * What the current user may see of each submission, by the rules the dashboard follows
+     * (PKP\API\v1\submissions\AnonymizeData and Submission Schema::canSeeAllReviewAssignments):
+     *
+     * - hideAuthors: the user reviews the submission in a double-anonymous review, so the
+     *   authors are left out;
+     * - hideReviewers: the user reviews the submission or is one of its authors, so the other
+     *   reviewers are anonymous, except in an open review;
+     * - ownReviews: the review assignments of the user, never anonymous to them;
+     * - seesAllReviews: the stages whose declined and cancelled reviews the user sees: those
+     *   where they are assigned as manager or section editor or, when they are not assigned
+     *   to the submission in any role nor reviewing it, every stage for a journal manager or
+     *   a site administrator.
+     *
+     * The core works these out for the whole page of submissions at once; here they are
+     * worked out for each submission, as the core means them.
+     *
+     * @param int[] $submissionIds
+     */
+    protected function getVisibility(array $submissionIds): array
+    {
+        $visibility = ['hideAuthors' => [], 'hideReviewers' => [], 'ownReviews' => [], 'seesAllReviews' => []];
+        $userId = (int) $this->request->getUser()?->getId();
+        if (!$submissionIds || !$userId) {
+            return $visibility;
+        }
+
+        $ownReviews = DB::table('review_assignments')
+            ->whereIn('submission_id', $submissionIds)
+            ->where('reviewer_id', $userId)
+            ->get(['review_id', 'submission_id', 'review_method', 'declined', 'cancelled']);
+        $activeReviewer = [];
+        foreach ($ownReviews as $review) {
+            $submissionId = (int) $review->submission_id;
+            if (!$review->declined && !$review->cancelled) {
+                $activeReviewer[$submissionId] = true;
+            }
+            $visibility['ownReviews'][$submissionId][(int) $review->review_id] = true;
+            $visibility['hideReviewers'][$submissionId] = true;
+            if (!in_array((int) $review->review_method, [ReviewAssignment::SUBMISSION_REVIEW_METHOD_ANONYMOUS, ReviewAssignment::SUBMISSION_REVIEW_METHOD_OPEN], true)) {
+                $visibility['hideAuthors'][$submissionId] = true;
+            }
+        }
+
+        // The roles the user holds now, as Schema::getAssignmentRoles() checks them.
+        $now = time();
+        $activeGroups = [];
+        $globalRoles = [];
+        $memberships = DB::table('user_user_groups AS uug')
+            ->join('user_groups AS ug', 'ug.user_group_id', '=', 'uug.user_group_id')
+            ->where('uug.user_id', $userId)
+            ->get(['uug.user_group_id', 'uug.date_start', 'uug.date_end', 'ug.role_id', 'ug.context_id']);
+        foreach ($memberships as $membership) {
+            if ((!$membership->date_start || strtotime((string) $membership->date_start) <= $now)
+                && (!$membership->date_end || strtotime((string) $membership->date_end) > $now)) {
+                $activeGroups[(int) $membership->user_group_id] = true;
+                // The roles the dashboard falls back on (manager of this journal, site administrator).
+                if (((int) $membership->role_id === Role::ROLE_ID_MANAGER && (int) $membership->context_id === (int) $this->context->getId())
+                    || (int) $membership->role_id === Role::ROLE_ID_SITE_ADMIN) {
+                    $globalRoles[(int) $membership->role_id] = true;
+                }
+            }
+        }
+
+        $assignments = DB::table('stage_assignments AS sa')
+            ->join('user_groups AS ug', 'ug.user_group_id', '=', 'sa.user_group_id')
+            ->leftJoin('user_group_stage AS ugs', 'ugs.user_group_id', '=', 'sa.user_group_id')
+            ->whereIn('sa.submission_id', $submissionIds)
+            ->where('sa.user_id', $userId)
+            ->get(['sa.submission_id', 'sa.user_group_id', 'ug.role_id', 'ugs.stage_id']);
+        $assignedInAnyRole = [];
+        foreach ($assignments as $assignment) {
+            $submissionId = (int) $assignment->submission_id;
+            $roleId = (int) $assignment->role_id;
+            if ($roleId === Role::ROLE_ID_AUTHOR) {
+                $visibility['hideReviewers'][$submissionId] = true;
+            }
+            if ($assignment->stage_id === null || !isset($activeGroups[(int) $assignment->user_group_id])) {
+                continue;
+            }
+            $assignedInAnyRole[$submissionId] = true;
+            if (in_array($roleId, [Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_SITE_ADMIN], true)) {
+                $visibility['seesAllReviews'][$submissionId][(int) $assignment->stage_id] = true;
+            }
+        }
+
+        // Not assigned to the submission in any role and not reviewing it: a journal manager or
+        // a site administrator sees every stage by their own role (Schema::getPropertyStages()).
+        if ($globalRoles) {
+            foreach ($submissionIds as $submissionId) {
+                if (!isset($assignedInAnyRole[$submissionId]) && !isset($activeReviewer[$submissionId])) {
+                    foreach (Application::get()->getApplicationStages() as $stageId) {
+                        $visibility['seesAllReviews'][$submissionId][(int) $stageId] = true;
+                    }
+                }
+            }
+        }
+
+        return $visibility;
+    }
+
+    /**
+     * Whether the name of a reviewer is hidden from the current user (AnonymizeData::reviewsToAnonymize()).
+     */
+    protected function hidesReviewer(ReviewAssignment $review, int $submissionId, array $visibility): bool
+    {
+        return isset($visibility['hideReviewers'][$submissionId])
+            && !isset($visibility['ownReviews'][$submissionId][(int) $review->getId()])
+            && (int) $review->getReviewMethod() !== ReviewAssignment::SUBMISSION_REVIEW_METHOD_OPEN;
     }
 
     /**

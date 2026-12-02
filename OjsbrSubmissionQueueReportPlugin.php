@@ -152,6 +152,11 @@ class OjsbrSubmissionQueueReportPlugin extends GenericPlugin
      */
     public function callbackReportsLoaded($hookName, $args): bool
     {
+        // Only on Statistics > Reports: the plugin grid of the site loads the same category, and
+        // the link is no plugin of its own to update or delete there.
+        if (Application::get()->getRequest()->getRequestedPage() !== 'stats') {
+            return Hook::CONTINUE;
+        }
         $plugins = &$args[0];
         $link = new QueueReportLinkPlugin($this);
         $plugins[$link->getName()] = $link;

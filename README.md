@@ -1,10 +1,10 @@
 # Submission Queue Report — OJS plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-5.0.1.1-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.0.2.1-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrSubmissionQueueReport/releases/download/5.0.1.1/ojsbrSubmissionQueueReport-5.0.1.1.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrSubmissionQueueReport/releases/download/5.0.2.1/ojsbrSubmissionQueueReport-5.0.2.1.tar.gz) — or browse all [Releases](../../releases).
 
 > **Built on the work of others.** The lists, their criteria and the filters are the ones of
 > the **editorial dashboard of OJS 3.5** by the [Public Knowledge Project](https://pkp.sfu.ca)
@@ -28,7 +28,7 @@ filtered.
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.0 |
+| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.1 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported:
 OMP has other review lists and OPS has no review stage.
@@ -99,6 +99,12 @@ the lists core gives them (no *Needs editor*, no *Declined*). Authors and review
 "access denied" page on the report, its data and its export. Every request checks the role and
 builds its queries with the user's own access; ids from the request are checked against the
 journal, and lists or filters the user may not use are ignored.
+
+Inside each submission the report hides what the dashboard hides (since 5.0.2.1): an editor who
+is also an author or a reviewer of the submission does not see the names of the other reviewers
+(except in an open review); a reviewer of a double-anonymous review does not see the authors; and
+declined or cancelled reviews are listed only to the editors of their stage (a journal manager not
+assigned to the submission sees them all, as on the dashboard). The export follows the same rules.
 
 ## Installation
 
@@ -214,7 +220,7 @@ filtrado.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x | `stable-3_5_0` *(padrão)* | 5.0.2.0 |
+| OJS 3.5.x | `stable-3_5_0` *(padrão)* | 5.0.2.1 |
 
 O primeiro número da versão indica a linha do OJS (5 = OJS 3.5). OMP e OPS não são atendidos: o OMP
 tem outras listas de avaliação e o OPS não tem etapa de avaliação.
@@ -288,6 +294,12 @@ que o núcleo dá a eles (sem *Precisa de editor* e sem *Rejeitadas*). Autores e
 página "acesso negado" do OJS no relatório, nos dados e na exportação. Toda requisição confere o
 papel e monta as consultas com o acesso do próprio usuário; ids vindos da requisição são conferidos
 contra a revista, e listas ou filtros que o usuário não pode usar são ignorados.
+
+Dentro de cada submissão o relatório esconde o que o painel esconde (desde a 5.0.2.1): o editor que
+também é autor ou avaliador da submissão não vê o nome dos outros avaliadores (exceto em avaliação
+aberta); o avaliador de uma avaliação duplo-cega não vê os autores; e as avaliações recusadas ou
+canceladas só aparecem para os editores da etapa delas (o gestor da revista que não está designado
+na submissão vê todas, como no painel). A exportação segue as mesmas regras.
 
 ### Instalação
 

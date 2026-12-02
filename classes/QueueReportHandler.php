@@ -41,6 +41,9 @@ class QueueReportHandler extends Handler
     public const PER_PAGE = 30;
 
     /** Submissions loaded at a time by the export. */
+    /** Seconds an export may take. */
+    public const EXPORT_TIME_LIMIT = 600;
+
     public const EXPORT_CHUNK = 100;
 
     /** The two shapes of the export. */
@@ -153,12 +156,13 @@ class QueueReportHandler extends Handler
             ? SpreadsheetWriter::FORMAT_XLSX
             : SpreadsheetWriter::FORMAT_CSV;
 
-        set_time_limit(0);
+        // A large journal takes longer than the usual limit of a page, not without end.
+        set_time_limit(max((int) ini_get('max_execution_time'), self::EXPORT_TIME_LIMIT));
         $rowsBuilder = new ReportRows($context, $request, $report);
         $export = new ReportExport($report, $rowsBuilder);
         $fileName = $this->getExportFileName($request);
 
-        $writer = new SpreadsheetWriter($format);
+        $writer = new SpreadsheetWriter($format, __('plugins.generic.ojsbrSubmissionQueueReport.displayName'));
         $writer->open($fileName);
         $writer->row([$this->describeFilters($request, $filters, $rowsBuilder)]);
         $writer->row($export->getHeader($mode), true);
@@ -171,6 +175,7 @@ class QueueReportHandler extends Handler
             }
         }
         $writer->close($fileName);
+        // The file has been sent: nothing of the page may follow it.
         exit;
     }
 

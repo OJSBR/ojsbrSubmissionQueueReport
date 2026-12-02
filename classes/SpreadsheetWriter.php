@@ -38,8 +38,13 @@ class SpreadsheetWriter
 
     protected ?int $headerRow = null;
 
-    public function __construct(public string $format)
+    /** Name of the sheet: at most 31 characters, none of []:*?/\\ (Excel's rules). */
+    protected string $sheetName;
+
+    public function __construct(public string $format, string $sheetName = '')
     {
+        $name = trim(preg_replace('#[\[\]:*?/\\\\]+#u', ' ', $sheetName));
+        $this->sheetName = $name === '' ? 'Sheet1' : mb_substr($name, 0, 31);
     }
 
     /**
@@ -56,7 +61,11 @@ class SpreadsheetWriter
     public function open(string $fileName): void
     {
         if ($this->format === self::FORMAT_XLSX) {
-            $this->sheetFile = tempnam(sys_get_temp_dir(), 'ojsbrsqr');
+            $sheetFile = tempnam(sys_get_temp_dir(), 'ojsbrsqr');
+            if ($sheetFile === false) {
+                throw new \RuntimeException('The temporary sheet of the export could not be created.');
+            }
+            $this->sheetFile = $sheetFile;
             $this->handle = fopen($this->sheetFile, 'wb');
             fwrite($this->handle, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
                 . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
@@ -161,6 +170,19 @@ class SpreadsheetWriter
     }
 
     /**
+     * The temporary files of an XLSX never stay behind, also when the export stops half-way
+     * (an error, the client going away).
+     */
+    public function __destruct()
+    {
+        foreach (['', '.xml', '.xlsx'] as $suffix) {
+            if ($this->format === self::FORMAT_XLSX && isset($this->sheetFile) && is_file($this->sheetFile . $suffix)) {
+                @unlink($this->sheetFile . $suffix);
+            }
+        }
+    }
+
+    /**
      * The name of a column of a spreadsheet: A, B, ..., Z, AA...
      */
     public static function columnName(int $index): string
@@ -215,8 +237,8 @@ class SpreadsheetWriter
                 . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
                 . '</Relationships>',
             'xl/workbook.xml' => $xml . '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-                . '<sheets><sheet name="Report" sheetId="1" r:id="rId1"/></sheets>'
-                . ($this->headerRow !== null ? '<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Report!$A$' . $this->headerRow . ':$' . self::columnName(max(0, $this->columnCount - 1)) . '$' . $this->rowNumber . '</definedName></definedNames>' : '')
+                . '<sheets><sheet name="' . htmlspecialchars($this->sheetName, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '" sheetId="1" r:id="rId1"/></sheets>'
+                . ($this->headerRow !== null ? '<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">' . htmlspecialchars("'" . str_replace("'", "''", $this->sheetName) . "'", ENT_XML1, 'UTF-8') . '!$A$' . $this->headerRow . ':$' . self::columnName(max(0, $this->columnCount - 1)) . '$' . $this->rowNumber . '</definedName></definedNames>' : '')
                 . '</workbook>',
             'xl/_rels/workbook.xml.rels' => $xml . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
                 . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'

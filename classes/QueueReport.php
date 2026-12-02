@@ -151,6 +151,10 @@ class QueueReport
             );
         }
 
+        // The same hook the dashboard calls on these views (PKPDashboardHandler), with the same
+        // arguments: a plugin that adds, removes or reorders a view of the dashboard does it in
+        // the report too, so its tiles are the user's side menu. Only the order and the list are
+        // read back; the views themselves stay the core's.
         $viewsData = array_values(array_map(fn (DashboardView $view) => $view->getData(), $views));
         $userRoles = $this->roleIds;
         Hook::call('Dashboard::views', [&$viewsData, $userRoles]);
