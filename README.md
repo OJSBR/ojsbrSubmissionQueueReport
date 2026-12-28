@@ -1,10 +1,10 @@
 # Submission Queue Report — OJS plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-5.0.2.1-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.0.2.2-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrSubmissionQueueReport/releases/download/5.0.2.1/ojsbrSubmissionQueueReport-5.0.2.1.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrSubmissionQueueReport/releases/download/5.0.2.2/ojsbrSubmissionQueueReport-5.0.2.2.tar.gz) — or browse all [Releases](../../releases).
 
 > **Built on the work of others.** The lists, their criteria and the filters are the ones of
 > the **editorial dashboard of OJS 3.5** by the [Public Knowledge Project](https://pkp.sfu.ca)
@@ -28,7 +28,7 @@ filtered.
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.0.5+ | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.1 |
+| OJS 3.5.0.5+ | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.2.2 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported:
 OMP has other review lists and OPS has no review stage. Verified on OJS 3.5.0.5 and 3.5.0.6; earlier
@@ -220,7 +220,7 @@ filtrado.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.0.5+ | `stable-3_5_0` *(padrão)* | 5.0.2.1 |
+| OJS 3.5.0.5+ | `stable-3_5_0` *(padrão)* | 5.0.2.2 |
 
 O primeiro número da versão indica a linha do OJS (5 = OJS 3.5). OMP e OPS não são atendidos: o OMP
 tem outras listas de avaliação e o OPS não tem etapa de avaliação. Verificado no OJS 3.5.0.5 e no

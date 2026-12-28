@@ -28,6 +28,7 @@ use APP\core\Application;
 use APP\plugins\generic\ojsbrSubmissionQueueReport\classes\QueueReportHandler;
 use APP\plugins\generic\ojsbrSubmissionQueueReport\classes\QueueReportLinkPlugin;
 use APP\template\TemplateManager;
+use PKP\core\PKPPageRouter;
 use PKP\core\PKPRequest;
 use PKP\db\DAORegistry;
 use PKP\plugins\GenericPlugin;
@@ -154,7 +155,10 @@ class OjsbrSubmissionQueueReportPlugin extends GenericPlugin
     {
         // Only on Statistics > Reports: the plugin grid of the site loads the same category, and
         // the link is no plugin of its own to update or delete there.
-        if (Application::get()->getRequest()->getRequestedPage() !== 'stats') {
+        // That grid is a component request, whose router has no requested page to ask for.
+        $request = Application::get()->getRequest();
+        $router = $request->getRouter();
+        if (!$router instanceof PKPPageRouter || $router->getRequestedPage($request) !== 'stats') {
             return Hook::CONTINUE;
         }
         $plugins = &$args[0];
